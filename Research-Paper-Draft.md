@@ -24,7 +24,10 @@ The draft explains:
 - the pixel-level formalization in which an RGBA pixel lies in normalized space `A = [0,1]^4`
 - how an image can be modeled as a function `i : Ω -> A` from a coordinate grid into that pixel space
 - how the long-term research target can be described as an invertible endomorphism `F : A -> A`, lifted coordinatewise to an image operator
+- how the paper now generalizes that image-specific endomorphism story into a tensor-algebra/category-theory framing with `x in V`, `T : V -> V`, and learned Encrypter/Decrypter maps
 - how that same endomorphism framing can generalize beyond images to other media, including audio
+- how the manuscript now includes the standalone tensor-algebra diagram as a main conceptual figure and uses it to connect the current image work to future audio, text, and other tensor-representable modalities
+- how image and audio are framed as concrete understanding-building cases inside a more general modality-agnostic tensor-algebra program
 - why the project moved from deterministic non-linear tensor morphisms to a stochastic process
 - how privacy-sensitive image transport, including future healthcare use cases, motivates the Encrypter/Decrypter framing
 - how a concrete `Mew (Original) -> Mew (Encrypted, in transit) -> Mew (Decrypted)` example illustrates the transport workflow
