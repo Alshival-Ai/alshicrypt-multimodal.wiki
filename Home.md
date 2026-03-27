@@ -7,7 +7,7 @@ Welcome to the alshicrypt-multimodal wiki.
 - [Research paper draft](Research-Paper-Draft)
 - [Research paper review (2026-03-23)](Research-Paper-Review-2026-03-23)
 
-The research paper draft now also documents the pixel-space/endomorphism framing for the project: an image as a function from coordinates into normalized RGBA space `A = [0,1]^4`, with a long-term goal of learning an invertible endomorphism on that attribute space and extending the same idea to other media such as audio.
+The research paper draft now documents the pixel-space/endomorphism framing in a way that matches the current code: an image as a function from coordinates into a discrete RGB plus alpha space `A = {0,...,255}^3 x [0,1]`, with a long-term goal of learning an invertible endomorphism on that attribute space and extending the same idea to other media such as audio.
 
 ## Current Workflow
 
@@ -61,14 +61,22 @@ Outputs saved in `models/`:
 - `decoder_best.ts`
 - `decoder_last.pt`
 
-## UNetLike Architecture (`training/models.py`)
+### 4) Restore distorted sprites
 
-`UNetLike` is a compact 3-level U-Net-style CNN operating on 4-channel RGBA tensors.
+```powershell
+python restore_pokemon.py --input-dir pokemon_distorted --output-dir pokemon_restored --checkpoint models/paper_eval/decoder_best.pt --overwrite
+```
+
+This produces reconstructed qualitative outputs in `pokemon_restored/`.
+
+## Discrete RGB Architecture (`training/models.py`)
+
+`DiscreteRGBUNet` is a compact 3-level U-Net-style CNN operating on 4-channel RGBA tensors.
 
 Default constructor:
 
 ```python
-UNetLike(in_channels=4, out_channels=4, base=48)
+DiscreteRGBUNet(in_channels=4, base=64, rgb_bins=256)
 ```
 
 ### Building blocks
@@ -79,30 +87,36 @@ UNetLike(in_channels=4, out_channels=4, base=48)
 - Downsampling is `MaxPool2d(2)`.
 - Upsampling is `ConvTranspose2d(kernel_size=2, stride=2)`.
 - Skip connections are channel-wise concatenations (`torch.cat(..., dim=1)`).
-- Final layer is `Conv2d(1x1)` + `sigmoid`.
+- Final layer is `Conv2d(1x1)` producing `3 * 256` RGB logits.
 
-### Channel progression (base = 48)
+### Channel progression (base = 64)
 
 - Encoder:
-  - `down1`: `4 -> 48`
-  - `down2`: `48 -> 96`
-  - `down3`: `96 -> 192`
+  - `down1`: `4 -> 64`
+  - `down2`: `64 -> 128`
+  - `down3`: `128 -> 256`
 - Bottleneck:
-  - `192 -> 384`
+  - `256 -> 512`
 - Decoder:
-  - `up3`: `384 -> 192`, concat skip from `down3` (192) => `384`, then `dec3`: `384 -> 192`
-  - `up2`: `192 -> 96`, concat skip from `down2` (96) => `192`, then `dec2`: `192 -> 96`
-  - `up1`: `96 -> 48`, concat skip from `down1` (48) => `96`, then `dec1`: `96 -> 48`
-  - output: `48 -> 4` via `1x1` conv
+  - `up3`: `512 -> 256`, concat skip from `down3` (256) => `512`, then `dec3`: `512 -> 256`
+  - `up2`: `256 -> 128`, concat skip from `down2` (128) => `256`, then `dec2`: `256 -> 128`
+  - `up1`: `128 -> 64`, concat skip from `down1` (64) => `128`, then `dec1`: `128 -> 64`
+  - output: `64 -> 768` via `1x1` conv
 
 ### Spatial behavior
 
-For an input `N x 4 x H x W` where `H` and `W` are divisible by `8` (default training uses `128`):
+For an input `N x 4 x H x W` where `H` and `W` are divisible by `8` (default paper training uses `120`):
 
 - three pooling steps reduce to `H/8 x W/8` at the bottleneck
 - decoder upsamples back to `H x W`
-- output shape matches input shape: `N x 4 x H x W`
+- logits shape is `N x 3 x 256 x H x W`
 
-### Why sigmoid output
+### Output interpretation
 
-Dataset tensors are loaded in `[0, 1]` float range, so `sigmoid` keeps predictions in that same range for L1 training.
+The network predicts three independent categorical distributions:
+
+- `R`: `256` logits
+- `G`: `256` logits
+- `B`: `256` logits
+
+Alpha is preserved from the input image and is not predicted by the network.
