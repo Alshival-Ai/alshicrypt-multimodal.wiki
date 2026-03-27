@@ -31,6 +31,7 @@ The draft explains:
 - why the project moved from deterministic non-linear tensor morphisms to a stochastic process
 - how privacy-sensitive image transport, including future healthcare use cases, motivates the Encrypter/Decrypter framing
 - how a concrete `Mew (Original) -> Mew (Encrypted, in transit) -> Mew (Decrypted)` example illustrates the transport workflow
+- how the abstract now uses the actual Decrypter reconstruction for Mew instead of reusing the original sprite as a placeholder output
 - how the paper explicitly clarifies that the Encrypter is supposed to reproduce the distorted transit image rather than the original image
 - how the qualitative figure now states explicitly that the last column is the current Decrypter reconstruction from the encrypted input, with recognizable geometry but softer detail than the original
 - how the abstract uses Mew as a toy "`Who's That Pokemon?`" example for learned encrypt/decrypt intuition
