@@ -14,6 +14,8 @@ Current manuscript title:
 - `paper/generated/metrics.tex`: generated LaTeX macros used by the manuscript
 - `paper/figures/`: generated figures when assets are regenerated locally
 - `alshicrypt-multimodal.wiki/figures/`: currently tracked figure copies used by the checked-in manuscript build
+- `category_theory.text`: plain-text category-theoretic diagram for the tensor-algebra framing, with tensor morphisms and learned Encrypter/Decrypter maps
+- `category_theory.tex`: standalone LaTeX version used to compile the tensor-algebra/category-theory diagram PDF
 
 ## Paper Focus
 
