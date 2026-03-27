@@ -27,6 +27,7 @@ The draft explains:
 - how privacy-sensitive image transport, including future healthcare use cases, motivates the Encrypter/Decrypter framing
 - how a concrete `Mew (Original) -> Mew (Encrypted, in transit) -> Mew (Decrypted)` example illustrates the transport workflow
 - how the paper explicitly clarifies that the Encrypter is supposed to reproduce the distorted transit image rather than the original image
+- how the qualitative figure now states explicitly that the last column is the current Decrypter reconstruction from the encrypted input, with recognizable geometry but softer detail than the original
 - how the abstract uses Mew as a toy "`Who's That Pokemon?`" example for learned encrypt/decrypt intuition
 - how the abstract now includes a direct Mew original/encrypted/decrypted toy visual using the existing repository images
 - how the abstract now also includes a playful "`Who's That Pokemon?`" panel with three distorted dataset sprites for the reader to guess
@@ -45,8 +46,8 @@ These values are generated from the present repository state:
 - final surviving signal energy coefficient: about `2.57e-23`
 - encoded RGB saturation rate: about `65.7%`
 - encoded/source RGB correlation: about `-0.0006`
-- Encrypter dataset MAE: about `0.03786`
-- Decrypter dataset MAE: about `0.03639`
+- Encrypter dataset MAE: about `0.00456`
+- Decrypter dataset MAE: about `0.01763`
 
 ## Important Interpretation
 
