@@ -16,6 +16,7 @@ Current manuscript title:
 - `alshicrypt-multimodal.wiki/figures/`: currently tracked figure copies used by the checked-in manuscript build
 - `category_theory.text`: plain-text category-theoretic diagram for the tensor-algebra framing, with tensor morphisms and learned Encrypter/Decrypter maps
 - `category_theory.tex`: standalone LaTeX version used to compile the tensor-algebra/category-theory diagram PDF
+- `PAPER_SYNC.md`: canonical repo-paper sync workflow, including checkpoint, asset-generation, and compile steps
 
 ## Paper Focus
 
@@ -79,6 +80,8 @@ From the repository root:
 ```powershell
 python paper/scripts/generate_assets.py
 ```
+
+Canonical paper-ready checkpoints live in `models/paper_eval/`. The repo, paper, and wiki are intended to stay aligned to that checkpoint set and the generated assets derived from it.
 
 ## Compile Status
 
