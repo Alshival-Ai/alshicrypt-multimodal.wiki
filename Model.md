@@ -6,8 +6,8 @@ This page documents the model used by `train_pokemon_model.py` and how data flow
 
 The same architecture is trained in two modes:
 
-- `encoder`: learn `Original -> Encoded`
-- `decoder`: learn `Encoded -> Original`
+- `encoder`: learn `Original -> Encrypted` (`Encrypter` in the paper)
+- `decoder`: learn `Encrypted -> Original` (`Decrypter` in the paper)
 
 The network is `UNetLike(in_channels=4, out_channels=4, base=48)` from `training/models.py`.
 

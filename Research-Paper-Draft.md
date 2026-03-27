@@ -4,7 +4,7 @@ The current LaTeX draft paper lives under `paper/` in the repository.
 
 Current manuscript title:
 
-- `Learned Encoder-Decoder Models for Diffusion-Like Image Encryption: A Machine-Learning Approach Based on Stochastic Processes`
+- `Learned Encrypter-Decrypter Models for Diffusion-Like Image Encryption: A Machine-Learning Approach Based on Stochastic Processes`
 
 ## Files
 
@@ -12,21 +12,29 @@ Current manuscript title:
 - `paper/references.bib`: bibliography
 - `paper/scripts/generate_assets.py`: regenerates figures and metric macros from the current dataset and checkpoints
 - `paper/generated/metrics.tex`: generated LaTeX macros used by the manuscript
-- `paper/figures/`: generated figures
+- `paper/figures/`: generated figures when assets are regenerated locally
+- `alshicrypt-multimodal.wiki/figures/`: currently tracked figure copies used by the checked-in manuscript build
 
 ## Paper Focus
 
 The draft explains:
 
+- the pixel-level formalization in which an RGBA pixel lies in normalized space `A = [0,1]^4`
+- how an image can be modeled as a function `i : Ω -> A` from a coordinate grid into that pixel space
+- how the long-term research target can be described as an invertible endomorphism `F : A -> A`, lifted coordinatewise to an image operator
+- how that same endomorphism framing can generalize beyond images to other media, including audio
 - why the project moved from deterministic non-linear tensor morphisms to a stochastic process
-- how privacy-sensitive image transport, including future healthcare use cases, motivates the encoder/decoder framing
+- how privacy-sensitive image transport, including future healthcare use cases, motivates the Encrypter/Decrypter framing
 - how a concrete `Mew (Original) -> Mew (Encrypted, in transit) -> Mew (Decrypted)` example illustrates the transport workflow
+- how the paper explicitly clarifies that the Encrypter is supposed to reproduce the distorted transit image rather than the original image
 - how the abstract uses Mew as a toy "`Who's That Pokemon?`" example for learned encrypt/decrypt intuition
 - how the abstract now includes a direct Mew original/encrypted/decrypted toy visual using the existing repository images
+- how the abstract now also includes a playful "`Who's That Pokemon?`" panel with three distorted dataset sprites for the reader to guess
 - how the current forward RGB corruption process is defined mathematically
 - why the process is analyzable before clipping/quantization
 - what the current experiments succeeded at
 - why the current prototype is not yet a cryptographically reversible system
+- how the answer key for the three distorted sprites is placed at the very end of the paper
 
 ## Current Measured Findings
 
@@ -37,13 +45,16 @@ These values are generated from the present repository state:
 - final surviving signal energy coefficient: about `2.57e-23`
 - encoded RGB saturation rate: about `65.7%`
 - encoded/source RGB correlation: about `-0.0006`
-- encoder dataset MAE: about `0.03786`
-- decoder dataset MAE: about `0.03639`
+- Encrypter dataset MAE: about `0.03786`
+- Decrypter dataset MAE: about `0.03639`
 
 ## Important Interpretation
 
 The current paper draft is deliberately rigorous about limitations:
 
+- the endomorphism `F : A -> A` framing is presented as the conceptual target for the research program, not as a claim that the current released PNG pipeline is already exactly invertible
+- the manuscript now uses normalized `[0,1]` tensor notation consistently, with `8-bit` values discussed only as PNG storage and quantization
+- the manuscript now uses `Encrypter` and `Decrypter` as the main paper terms, while noting that the repository CLI still exposes `encoder` and `decoder` stage names
 - the forward process is strongly information-destroying after clipping and 8-bit quantization
 - alpha is preserved in the current implementation, so all-channel MAE is easier than RGB-only MAE
 - the present public dataset is generated from a fixed seeded corruption path for reproducibility, and in the current repository that same seed is reused for every `120x120` sprite

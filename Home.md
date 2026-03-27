@@ -7,6 +7,8 @@ Welcome to the alshicrypt-multimodal wiki.
 - [Research paper draft](Research-Paper-Draft)
 - [Research paper review (2026-03-23)](Research-Paper-Review-2026-03-23)
 
+The research paper draft now also documents the pixel-space/endomorphism framing for the project: an image as a function from coordinates into normalized RGBA space `A = [0,1]^4`, with a long-term goal of learning an invertible endomorphism on that attribute space and extending the same idea to other media such as audio.
+
 ## Current Workflow
 
 ### 1) Generate distorted dataset
@@ -37,13 +39,15 @@ python prepare_training_pairs.py --original-root pokemon --encoded-root pokemon_
 
 ### 3) Train models
 
-Train encoder (`Original -> Encoded`):
+Paper and user-facing docs call the forward model the `Encrypter` and the reverse model the `Decrypter`. The CLI still uses `--stage encoder` and `--stage decoder`.
+
+Train Encrypter (`Original -> Encrypted`):
 
 ```powershell
 python train_pokemon_model.py --stage encoder --original-root pokemon --encoded-root pokemon_distorted --epochs 500 --target-mae 0.0
 ```
 
-Train decoder (`Encoded -> Original`):
+Train Decrypter (`Encrypted -> Original`):
 
 ```powershell
 python train_pokemon_model.py --stage decoder --original-root pokemon --encoded-root pokemon_distorted --epochs 500 --target-mae 0.0
