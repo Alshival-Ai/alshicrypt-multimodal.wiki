@@ -8,6 +8,7 @@ Welcome to the alshicrypt-multimodal wiki.
 - [Research paper review (2026-03-23)](Research-Paper-Review-2026-03-23)
 
 The research paper draft now documents the pixel-space/endomorphism framing in a way that matches the current code: an image as a function from coordinates into a discrete RGB plus alpha space `A = {0,...,255}^3 x [0,1]`, with a long-term goal of learning an invertible endomorphism on that attribute space and extending the same idea to other media such as audio.
+That discrete RGB formulation is currently a practical fit for the PNG sprite dataset, but a future continuous-color version would likely require a richer output model and substantially more training data.
 
 ## Current Workflow
 

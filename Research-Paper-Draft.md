@@ -68,6 +68,7 @@ The current paper draft is deliberately rigorous about limitations:
 - the manuscript now uses `Encrypter` and `Decrypter` as the main paper terms, while noting that the repository CLI still exposes `encoder` and `decoder` stage names
 - the current model learns RGB categorically as three `256`-way channel predictions and preserves alpha exactly from the input image
 - extending the current discrete-RGB training from the short run to `200` and then `1000` epochs improved reconstruction materially, especially for the Decrypter
+- the current image implementation is still limited to a discrete `8-bit` RGB lattice, and a continuous-color version would likely need a different output parameterization plus more diverse training data than the present sprite dataset
 - the forward process is strongly information-destroying after clipping and 8-bit quantization
 - alpha is preserved in the current implementation, so all-channel MAE is easier than RGB-only MAE
 - the present public dataset is generated from a fixed seeded corruption path for reproducibility, and in the current repository that same seed is reused for every `120x120` sprite
