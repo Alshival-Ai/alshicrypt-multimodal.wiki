@@ -47,6 +47,7 @@ The draft explains:
 - why the current prototype is not yet a cryptographically reversible system
 - how the answer key for the three distorted sprites is placed at the very end of the paper and now shows each original beside the 1000-epoch Decrypter output
 - how the paper front matter now includes a direct link to the GitHub repository
+- how the repository README now surfaces `paper/main.pdf` near the top as a prominent button for quick access
 
 ## Current Measured Findings
 
