@@ -37,9 +37,9 @@ The draft explains:
 - how the abstract Mew example is now regenerated from the 1000-epoch Decrypter checkpoint rather than an earlier weaker run
 - how the repository can now regenerate a full `pokemon_restored/` directory of Decrypter reconstructions from the current paper-ready checkpoint set
 - how the paper explicitly clarifies that the Encrypter is supposed to reproduce the distorted transit image rather than the original image
-- how the qualitative figure now states explicitly that the last column is the current Decrypter reconstruction from the encrypted input, with recognizable geometry but softer detail than the original
-- how the abstract uses Mew as a toy "`Who's That Pokemon?`" example for learned encrypt/decrypt intuition
-- how the abstract now includes a direct Mew original/encrypted/decrypted toy visual using the existing repository images
+- how the qualitative figure now states explicitly that the last column is the current Decrypter reconstruction from the encrypted input, with much stronger color and edge recovery after the 1000-epoch continuation
+- how the abstract uses Mew as a concrete "`Who's That Pokemon?`" example for learned encrypt/decrypt intuition
+- how the abstract now includes a direct Mew original/encrypted/decrypted visual using the current repository-generated reconstruction
 - how the abstract now also includes a playful "`Who's That Pokemon?`" panel with three distorted dataset sprites for the reader to guess
 - how the current forward RGB corruption process is defined mathematically
 - why the process is analyzable before clipping/quantization
